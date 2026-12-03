@@ -120,6 +120,27 @@ def test_jobs_only_visible_and_deduped():
     assert jobs == expected
 
 
+def test_jobs_top_freq_keeps_most_frequent_visible_words_and_skips_phrases():
+    def w(sid, order, rank, status="auto_checked"):
+        return {"simplified": sid, "order": order, "freqRank": rank, "status": status,
+                "examples": [{"zh": sid + "句"}]}
+
+    d = {
+        "words": [
+            w("A", 1, 30),
+            w("B", 2, 10),
+            w("H", 3, 5, status="generated"),  # hidden: never counts toward the top N
+            w("C", 4, 20),
+        ],
+        "phrases": [{"zh": "你好吗", "status": "auto_checked"}],
+    }
+    jobs = jobs_from_dictionary(d, top_freq=2)
+    # Top 2 visible by freqRank are B (10) and C (20); still emitted in learning order.
+    expected = [("B", v) for v in WORD_VOICES] + [("B句", SENTENCE_VOICE)]
+    expected += [("C", v) for v in WORD_VOICES] + [("C句", SENTENCE_VOICE)]
+    assert jobs == expected
+
+
 def test_missing_env_errors_before_network(tmp_path):
     with pytest.raises(MissingConfig) as e:
         load_config({"AZURE_SPEECH_KEY": "k"}, dotenv_path=tmp_path / ".env")

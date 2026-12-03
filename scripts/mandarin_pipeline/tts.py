@@ -131,8 +131,13 @@ def upload(path: str, data: bytes, s3) -> None:
     s3.put_object(Bucket=AUDIO_BUCKET, Key=path, Body=data, ContentType="audio/mpeg")
 
 
-def jobs_from_dictionary(d: dict) -> list[tuple[str, str]]:
-    """(text, voice) jobs for visible entries only: words by order, their examples, then phrases."""
+def jobs_from_dictionary(d: dict, top_freq: int | None = None) -> list[tuple[str, str]]:
+    """(text, voice) jobs for visible entries only: words by order, their examples, then phrases.
+
+    With top_freq, only the top_freq visible words with the lowest freqRank (and their
+    examples) are included, still in learning order, and phrases are skipped. This lets
+    the free F0 monthly quota go to the most useful audio first.
+    """
     jobs: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
 
@@ -142,13 +147,14 @@ def jobs_from_dictionary(d: dict) -> list[tuple[str, str]]:
                 seen.add((text, voice))
                 jobs.append((text, voice))
 
-    for w in sorted(d["words"], key=lambda w: w["order"]):
-        if w["status"] not in VISIBLE:
-            continue
+    visible = [w for w in d["words"] if w["status"] in VISIBLE]
+    if top_freq is not None:
+        visible = sorted(visible, key=lambda w: w["freqRank"])[:top_freq]
+    for w in sorted(visible, key=lambda w: w["order"]):
         add(w["simplified"], WORD_VOICES)
         for ex in w.get("examples", []):
             add(ex["zh"], (SENTENCE_VOICE,))
-    for p in d.get("phrases", []):
+    for p in d.get("phrases", []) if top_freq is None else []:
         if p["status"] in VISIBLE:
             add(p["zh"], (SENTENCE_VOICE,))
     return jobs

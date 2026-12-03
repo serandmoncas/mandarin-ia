@@ -7,7 +7,13 @@ Esto se hace una sola vez, a mano. Solo se usan planes **gratuitos**.
 1. Entra al portal de Azure y crea un recurso **Speech** (Azure Speech, parte de *Foundry Tools*,
    antes "Servicios de IA"). Los nombres del portal están cambiando; si no lo ves, busca "Speech".
 2. En el nivel de precios elige **Free F0**. **No elijas S0**: es de pago.
-3. Región: `eastus` (recomendada). Ofrece TTS neuronal y las tres voces que usa el pipeline
+   **Cuenta usada (3 dic 2026):** suscripción *Azure for Students* con el correo institucional (sin
+   tarjeta; se renueva cada 12 meses mientras se sea estudiante). Recurso `mandarin-ia-voz` en el
+   grupo `mandarin-ia`. Esa suscripción tiene una directiva "Allowed resource deployment regions"
+   que **bloquea `eastus`** (error `RequestDisallowedByAzure`); las regiones permitidas se ven en
+   **Directiva → Tareas**. Se usó **`canadacentral`**. Si se pierde el correo institucional, crear
+   el recurso F0 en una cuenta personal y cambiar la clave y la región del `.env`.
+3. Región: `eastus` en una suscripción normal; `canadacentral` en la de estudiante (ver arriba). Ofrece TTS neuronal y las tres voces que usa el pipeline
    (`zh-CN-XiaoxiaoNeural`, `zh-CN-YunxiNeural`, `zh-CN-XiaoyiNeural`) son voces estándar
    disponibles con carácter general. `westus2` también sirve. La clave solo funciona con la región
    donde creaste el recurso.
@@ -63,10 +69,13 @@ del sitio, así que se guardan solo en el `.env` local.
 ## 4. Generar el audio
 
 ```
-uv run --directory scripts python -m mandarin_pipeline audio [--limit N]
+uv run --directory scripts python -m mandarin_pipeline audio [--limit N] [--top-freq N]
 uv run --directory scripts python -m mandarin_pipeline build
 ```
 
 `audio` es reanudable; después de ejecutarlo vuelve a correr `build` para adjuntar los audios.
+`--top-freq N` limita el audio a las N palabras visibles más frecuentes (menor `freqRank`) y sus
+ejemplos, sin frases, para gastar primero la cuota mensual de F0 en lo más útil. Las 2000 más
+frecuentes son unos 13.900 clips, ~198.000 caracteres facturables (40 % del mes) y ~13 h.
 Para la primera vez usa `--limit 1` y comprueba que el archivo aparece en el bucket y se oye
 desde `NEXT_PUBLIC_AUDIO_BASE_URL`.

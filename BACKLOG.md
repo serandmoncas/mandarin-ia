@@ -16,9 +16,9 @@ Diseño: `docs/superpowers/specs/2026-10-29-mandarin-ia-design.md` · Plan Fase 
 1. [ ] **Cuentas** (Sergio, guía en `docs/setup.md`). `.env` ya existe vacío (gitignored, chmod 600). Al 2026-11-26 las 5 variables siguen vacías.
    - Cómo llenar el `.env` sin pegar claves en el chat: `! open -e .env` en el prompt de Claude Code; después Claude verifica sin imprimirlas.
    - [x] Supabase (2026-11-28): en el proyecto de sergiomonsalve.com (`orlniujfwolyinsuezcu`, us-west-2), sin segundo proyecto. Bucket `audio` público (1 MB, solo `audio/mpeg`); subida por S3 con claves solo de Storage (nunca la secret key, que abriría la BD del sitio). Prueba de subida, lectura pública, sobrescritura y borrado: bien. Ver `docs/setup.md` › 2.
-   - [ ] Azure Speech: recurso **F0** (nunca S0), región `eastus`; copiar KEY 1 y región al `.env`.
+   - [x] Azure Speech: recurso **F0** `mandarin-ia-voz` (Azure for Students, `canadacentral`), clave y región en el `.env` (2026-12-03).
    - [x] `NEXT_PUBLIC_AUDIO_BASE_URL` en `.env` (2026-11-28).
-2. [ ] Prueba de audio: `audio --limit 5`.
+2. [x] Prueba de audio: `audio --limit 5` (2026-12-03, se oye en /palabra/的).
 3. [x] Analizar las entradas en `review` (2026-11-22): ver `docs/analisis-review-2026-11-22.md`. El 74 % de los problemas es pinyin calculado por pypinyin; arreglarlo lleva al 91 %.
    - [x] Pinyin híbrido + sandhi de 一/不 implementados y ejecutados (2026-11-22): **2268 palabras visibles (90,7 %)**, meta cumplida.
    - [ ] Después: los ~234 issues que no son de pinyin (naturalidad, traducción, significado) y los 36 de pinyin restantes (p. ej. 晚上好: la coincidencia desde la derecha toma 上好).
@@ -26,7 +26,9 @@ Diseño: `docs/superpowers/specs/2026-10-29-mandarin-ia-design.md` · Plan Fase 
    - [ ] Antes de una tercera pasada `pinyin`: guardar en cada lote el hash de revisión que respondió, para que no vuelva a pedir palabras ya resueltas (hoy re-pide ~10).
    - [ ] Menores diferidos de la revisión final: una palabra con `pinyin_fallback` nunca vuelve a ser objetivo; el erhua no se une en el camino de pypinyin; 儿 y el sandhi cruzan la puntuación; el orden de lotes falla después de `batch_999`; import local de `sandhi` en `sentence_pinyin` (ciclo por `_mark`); `_pinyin` repite la carga de CEDICT de `_review`.
 4. [x] Revisar 20 palabras al azar con Sergio (2026-11-24): las 20 bien en español (semilla 20261122; chino y pinyin revisados por Claude).
-5. [ ] Audio completo: `audio` (~16 h a ≤18 clips/min, reanudable) → `build` → commit con `data/audio-manifest.json`.
+5. [ ] Audio completo: `audio` (~16 h a ≤18 clips/min, reanudable) → `build` → commit con `data/audio-manifest.json`. Por la cuota de F0 va en tandas mensuales:
+   - [ ] Tanda 1 (2026-12-03, en curso): `audio --top-freq 2000` (las 2000 más frecuentes y sus ejemplos, ~13.900 clips, ~198.000 caracteres facturables).
+   - [ ] Tanda 2 (enero 2027): el resto de palabras y las frases (`audio` sin filtro).
 6. [ ] Tarea 11: despliegue en Vercel Hobby — **solo con aprobación de Sergio**; requiere `NEXT_PUBLIC_AUDIO_BASE_URL` en build.
 7. [ ] Integrar la rama: PR #1 abierto el 2026-11-22; mergear cuando Sergio lo apruebe.
 8. [ ] Opcional (Sergio): reescribir `scoreMatch` en `src/lib/search/index.ts`.

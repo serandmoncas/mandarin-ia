@@ -190,7 +190,7 @@ def _audio(args: argparse.Namespace) -> None:
         print(f"Error: {e}", file=sys.stderr)
         sys.exit(1)
     d = json.loads((ROOT / "data" / "dictionary.json").read_text(encoding="utf-8"))
-    jobs = jobs_from_dictionary(d)
+    jobs = jobs_from_dictionary(d, top_freq=args.top_freq)
     s3 = make_s3_client(cfg)
     with httpx.Client(timeout=60) as client:
         report = run_audio(
@@ -235,6 +235,11 @@ def main(argv: list[str] | None = None) -> None:
             p.add_argument("kind", choices=["words", "chars", "phrases"])
         if name in ("generate", "review", "pinyin", "audio"):
             p.add_argument("--limit", type=int, default=None, help="Process at most N items (audio: new jobs only)")
+        if name == "audio":
+            p.add_argument(
+                "--top-freq", type=int, default=None,
+                help="Only the N most frequent visible words (by freqRank) and their examples; no phrases",
+            )
     args = parser.parse_args(argv)
     args.handler(args)
 
