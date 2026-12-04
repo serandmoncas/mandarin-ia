@@ -1,6 +1,6 @@
 # Diseño — Bloque de tonos
 
-> Fecha: 2026-12-04 · Estado: borrador para aprobación · Tamaño: cambio pequeño (diseño corto)
+> Fecha: 2026-12-04 · Estado: aprobado por Sergio (2026-12-04) · Tamaño: cambio pequeño (diseño corto)
 > Base: informe «La mejor forma de aprender mandarín» (https://claude.ai/artifact/AcyQrMEja7ecv9bHmjhTV6) y el diseño general (`2026-10-29-mandarin-ia-design.md` §4.1, bloque 1).
 
 ## Intención y porqué
