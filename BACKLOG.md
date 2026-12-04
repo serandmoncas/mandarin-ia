@@ -13,7 +13,7 @@ Diseño: `docs/superpowers/specs/2026-10-29-mandarin-ia-design.md` · Plan Fase 
 
 ## Pendiente (en orden)
 
-1. [ ] **Cuentas** (Sergio, guía en `docs/setup.md`). `.env` ya existe vacío (gitignored, chmod 600). Al 2026-11-26 las 5 variables siguen vacías.
+1. [x] **Cuentas** (Sergio, guía en `docs/setup.md`): listas el 2026-12-03.
    - Cómo llenar el `.env` sin pegar claves en el chat: `! open -e .env` en el prompt de Claude Code; después Claude verifica sin imprimirlas.
    - [x] Supabase (2026-11-28): en el proyecto de sergiomonsalve.com (`orlniujfwolyinsuezcu`, us-west-2), sin segundo proyecto. Bucket `audio` público (1 MB, solo `audio/mpeg`); subida por S3 con claves solo de Storage (nunca la secret key, que abriría la BD del sitio). Prueba de subida, lectura pública, sobrescritura y borrado: bien. Ver `docs/setup.md` › 2.
    - [x] Azure Speech: recurso **F0** `mandarin-ia-voz` (Azure for Students, `canadacentral`), clave y región en el `.env` (2026-12-03).
