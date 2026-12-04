@@ -56,7 +56,7 @@ El entrenamiento perceptivo de tonos es la técnica con más evidencia para un a
 
 **Qué palabras salen:** más a menudo los tonos que más fallas (por ejemplo 2 vs 3) y palabras frecuentes primero. Se excluyen las sílabas con tono neutro.
 
-**Cambios de tono al hablar (sandhi):** la respuesta correcta es el tono que **se oye**. 3+3 suena 2+3, y la app lo explica al revelar («se escribe 3+3, se dice 2+3»). 一 y 不 ya vienen con el tono hablado en el diccionario.
+**Cambios de tono al hablar (sandhi):** la respuesta correcta es el tono que **se oye**. 3+3 suena 2+3, y la app lo explica al revelar («se escribe 3+3, se dice 2+3»). *Corrección (4 dic, al implementar):* el diccionario guarda los tonos de cita también para 一 y 不 (一起 = 1+3, 不是 = 4+4), así que la app calcula el tono hablado de 3+3, 一 y 不 (`src/lib/tones/spoken.ts`).
 
 **Progreso guardado en el navegador:** cada respuesta (palabra, voz, tono correcto, respuesta, fecha). De ahí salen el nivel, el acierto por tono y los tonos que más confundes. Cuando exista el login (fase 2), se sube a la cuenta.
 
