@@ -17,6 +17,7 @@ Diseño: `docs/superpowers/specs/2026-10-29-mandarin-ia-design.md` · Plan Fase 
 - [ ] Merge a `main` (publica en mandarin-ia.vercel.app) — con aprobación de Sergio.
 - [ ] Medir el acierto por tono tras 8 sesiones (el estudio de referencia subió de 69 % a 90 % en 8).
 - [ ] Cuando exista el login (fase 2): subir el progreso del navegador a la cuenta.
+- [ ] Menores de la revisión final (4 dic): enviar al cliente solo 300 palabras por nivel + mapa de contrastes (hoy ~145 KB gzip); foco y `role="status"` tras responder; color verde/rojo en el feedback; mostrar las confusiones en el resumen; precargar el siguiente audio; sandhi de 一 en ordinales y fechas (一月, 一号) y en 一个.
 
 ## Pendiente (en orden)
 
