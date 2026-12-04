@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { WordEntry } from "@/lib/dictionary/schema";
 import { buildTonePool } from "@/lib/tones/pool";
@@ -103,6 +103,56 @@ describe("ToneTrainer", () => {
     render(<ToneTrainer pool={pool} />);
     expect(await screen.findByText("No se pudo cargar el audio")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Tono 3" })).toBeEnabled();
+  });
+
+  it("si el navegador bloquea el autoplay, pide tocar 🔊 en vez de decir que falló", async () => {
+    vi.stubGlobal(
+      "Audio",
+      class {
+        currentTime = 0;
+        addEventListener() {}
+        pause() {}
+        play() {
+          return Promise.reject(new DOMException("blocked", "NotAllowedError"));
+        }
+      },
+    );
+    render(<ToneTrainer pool={pool} />);
+    expect(await screen.findByText("Toca 🔊 para oír")).toBeInTheDocument();
+    expect(screen.queryByText("No se pudo cargar el audio")).not.toBeInTheDocument();
+  });
+
+  it("al repetir, detiene el audio anterior y no muestra errores de audios viejos", async () => {
+    const players: { paused: boolean; fireError: () => void }[] = [];
+    vi.stubGlobal(
+      "Audio",
+      class {
+        currentTime = 0;
+        paused = false;
+        onError: (() => void) | null = null;
+        constructor() {
+          players.push(this as unknown as { paused: boolean; fireError: () => void });
+        }
+        addEventListener(type: string, fn: () => void) {
+          if (type === "error") this.onError = fn;
+        }
+        fireError() {
+          this.onError?.();
+        }
+        pause() {
+          this.paused = true;
+        }
+        play() {
+          return Promise.resolve();
+        }
+      },
+    );
+    render(<ToneTrainer pool={pool} />);
+    fireEvent.click(await screen.findByRole("button", { name: "Oír otra vez" }));
+    expect(players.length).toBeGreaterThanOrEqual(2);
+    expect(players[0].paused).toBe(true);
+    act(() => players[0].fireError());
+    expect(screen.queryByText("No se pudo cargar el audio")).not.toBeInTheDocument();
   });
 
   it("si localStorage falla, igual muestra la primera pregunta", async () => {

@@ -36,16 +36,35 @@ export function ToneTrainer({ pool }: { pool: ToneItem[] }) {
   const [unlocked, setUnlocked] = useState(false);
   const startLevel = useRef<1 | 2>(1);
   const answered = useRef(false);
+  const playerRef = useRef<HTMLAudioElement | null>(null);
+  const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   const play = useCallback((audio: AudioRef | null) => {
     const base = process.env.NEXT_PUBLIC_AUDIO_BASE_URL;
+    playerRef.current?.pause();
     if (!audio || !base) {
+      playerRef.current = null;
       setAudioFailed(true);
       return;
     }
     const player = new Audio(audioUrl(base, audio.path));
-    player.addEventListener("error", () => setAudioFailed(true));
-    player.play().catch(() => setAudioFailed(true));
+    playerRef.current = player;
+    // Events from a player that is no longer current must not touch the new question.
+    const fail = () => {
+      if (playerRef.current === player) setAudioFailed(true);
+    };
+    player.addEventListener("error", fail);
+    player
+      .play()
+      .then(() => {
+        if (playerRef.current === player) setAutoplayBlocked(false);
+      })
+      .catch((err: unknown) => {
+        if (playerRef.current !== player) return;
+        // Browsers block autoplay without a tap; that is not a broken clip.
+        if (err instanceof DOMException && err.name === "NotAllowedError") setAutoplayBlocked(true);
+        else setAudioFailed(true);
+      });
   }, []);
 
   const ask = useCallback(
@@ -158,10 +177,12 @@ export function ToneTrainer({ pool }: { pool: ToneItem[] }) {
       <button
         type="button"
         onClick={() => play(voice)}
+        aria-label="Oír otra vez"
         className="mx-auto min-h-16 rounded-full border border-line bg-surface px-8 text-lg"
       >
         🔊 Otra vez
       </button>
+      {autoplayBlocked && !audioFailed && <p className="text-center text-subtle">Toca 🔊 para oír</p>}
       {audioFailed && <p className="text-center text-subtle">No se pudo cargar el audio</p>}
 
       {item.level === 1 ? (
