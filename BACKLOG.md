@@ -27,7 +27,7 @@ Diseño: `docs/superpowers/specs/2026-10-29-mandarin-ia-design.md` · Plan Fase 
    - [ ] Menores diferidos de la revisión final: una palabra con `pinyin_fallback` nunca vuelve a ser objetivo; el erhua no se une en el camino de pypinyin; 儿 y el sandhi cruzan la puntuación; el orden de lotes falla después de `batch_999`; import local de `sandhi` en `sentence_pinyin` (ciclo por `_mark`); `_pinyin` repite la carga de CEDICT de `_review`.
 4. [x] Revisar 20 palabras al azar con Sergio (2026-11-24): las 20 bien en español (semilla 20261122; chino y pinyin revisados por Claude).
 5. [ ] Audio completo: `audio` (~16 h a ≤18 clips/min, reanudable) → `build` → commit con `data/audio-manifest.json`. Por la cuota de F0 va en tandas mensuales:
-   - [ ] Tanda 1 (2026-12-03, en curso): `audio --top-freq 2000` (las 2000 más frecuentes y sus ejemplos, ~13.900 clips, ~198.000 caracteres facturables).
+   - [x] Tanda 1 (hecha 2026-12-03: 13.931 clips, 0 errores): `audio --top-freq 2000` (las 2000 más frecuentes y sus ejemplos, ~13.900 clips, ~198.000 caracteres facturables).
    - [ ] Tanda 2 (enero 2027): el resto de palabras y las frases (`audio` sin filtro).
 6. [ ] Tarea 11: despliegue en Vercel Hobby — **solo con aprobación de Sergio**; requiere `NEXT_PUBLIC_AUDIO_BASE_URL` en build.
 7. [ ] Integrar la rama: PR #1 abierto el 2026-11-22; mergear cuando Sergio lo apruebe.
