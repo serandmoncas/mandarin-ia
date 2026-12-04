@@ -11,6 +11,14 @@ Diseño: `docs/superpowers/specs/2026-10-29-mandarin-ia-design.md` · Plan Fase 
   - Caracteres: 1039 → 976 aprobados. Frases: 202 → 174 aprobadas. Entradas con flag `review`: 962.
 - [ ] Tarea 8 (parte audio) y Tarea 11 (despliegue): ver abajo.
 
+## Bloque de tonos (rama `feat/bloque-tonos`)
+
+- [x] Página `/tonos` (2026-12-04): oír una palabra, elegir el tono, feedback inmediato; nivel 1 (una sílaba) y nivel 2 (dos sílabas) desde 80 % en las últimas 40; progreso en el navegador. Diseño: `docs/superpowers/specs/2026-12-04-bloque-tonos-design.md`; plan: `docs/superpowers/plans/2026-12-04-bloque-tonos.md`.
+- [ ] Merge a `main` (publica en mandarin-ia.vercel.app) — con aprobación de Sergio.
+- [ ] Medir el acierto por tono tras 8 sesiones (el estudio de referencia subió de 69 % a 90 % en 8).
+- [ ] Cuando exista el login (fase 2): subir el progreso del navegador a la cuenta.
+- [ ] Menores de la revisión final (4 dic): enviar al cliente solo 300 palabras por nivel + mapa de contrastes (hoy ~145 KB gzip); foco y `role="status"` tras responder; color verde/rojo en el feedback; mostrar las confusiones en el resumen; precargar el siguiente audio; sandhi de 一 en ordinales y fechas (一月, 一号) y en 一个.
+
 ## Pendiente (en orden)
 
 1. [x] **Cuentas** (Sergio, guía en `docs/setup.md`): listas el 2026-12-03.

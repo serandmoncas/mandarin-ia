@@ -22,6 +22,7 @@ export const viewport: Viewport = {
 
 const NAV = [
   { href: "/", label: "Diccionario" },
+  { href: "/tonos", label: "Tonos" },
   { href: "/frases", label: "Frases" },
   { href: "/creditos", label: "Créditos" },
 ] as const;

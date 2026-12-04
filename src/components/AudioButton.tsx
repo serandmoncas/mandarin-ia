@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { audioUrl } from "@/lib/audio";
 import type { AudioRef } from "@/lib/dictionary/schema";
 
 type Props = {
@@ -10,11 +11,6 @@ type Props = {
   /** Accessible name; defaults to "Escuchar <label>". */
   ariaLabel?: string;
 };
-
-/** Joins the base URL and a relative path with exactly one slash. */
-function audioUrl(base: string, path: string): string {
-  return `${base.replace(/\/+$/, "")}/${path.replace(/^\/+/, "")}`;
-}
 
 /** Play button for one audio clip. Renders nothing if there is no clip or no audio host. */
 export function AudioButton({ audio, label, ariaLabel }: Props) {
